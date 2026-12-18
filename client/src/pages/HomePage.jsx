@@ -85,7 +85,6 @@ const HomePage = () => {
         setNewArrivals(newRes.data.products || []);
         setBestSellers(bestRes.data.products || []);
       } catch {
-        // Keep graceful empty state if API unreachable
       } finally {
         setLoading(false);
       }
@@ -114,7 +113,7 @@ const HomePage = () => {
   return (
     <div className="overflow-hidden">
       {/* 1. Full-Width Luxury Hero */}
-      <section className="relative min-h-[84vh] lg:min-h-[90vh] flex items-end bg-maison-dark">
+      <section className="relative min-h-[90vh] lg:min-h-[110vh] flex items-end bg-maison-dark">
         <img
           src={resolveImageUrl(content.heroImage)}
           alt={content.heroTitle}

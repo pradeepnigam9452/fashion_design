@@ -23,7 +23,13 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Health endpoint
 app.get('/api/health', (req, res) => {
-  res.json({ success: true, brand: 'MAISON', status: 'operational' });
+  // res.json({ success: true, brand: 'MAISON', status: 'operational' });
+     res.status(200).json({
+    success: true,
+    message: "Backend is running",
+    timestamp: new Date()
+  });
+
 });
 
 // API Routes
@@ -39,6 +45,8 @@ app.use('/api/newsletter', require('./routes/newsletterRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 app.use('/api/content', require('./routes/contentRoutes'));
 app.use('/api/upload', require('./routes/uploadRoutes'));
+
+
 
 app.use(notFound);
 app.use(errorHandler);
