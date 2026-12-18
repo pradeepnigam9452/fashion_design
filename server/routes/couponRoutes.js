@@ -1,0 +1,19 @@
+const express = require('express');
+const router = express.Router();
+const {
+  validateCoupon,
+  getAllCoupons,
+  createCoupon,
+  updateCoupon,
+  deleteCoupon,
+} = require('../controllers/couponController');
+const { protect, adminOnly } = require('../middleware/authMiddleware');
+const { validateRequired } = require('../middleware/validateMiddleware');
+
+router.post('/validate', validateCoupon);
+router.get('/', protect, adminOnly, getAllCoupons);
+router.post('/', protect, adminOnly, validateRequired(['code', 'discountValue', 'expiresAt']), createCoupon);
+router.put('/:id', protect, adminOnly, updateCoupon);
+router.delete('/:id', protect, adminOnly, deleteCoupon);
+
+module.exports = router;

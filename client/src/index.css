@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f9f6ef;
+    color: #292722;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply focus:outline-none;
+  }
+}
+
+@layer components {
+  .maison-container {
+    @apply max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12;
+  }
+
+  .maison-eyebrow {
+    @apply text-[11px] uppercase tracking-[0.24em] text-maison-accent font-medium;
+  }
+
+  .maison-heading-xl {
+    @apply font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-normal tracking-tight leading-[1.05];
+  }
+
+  .maison-heading-lg {
+    @apply font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight leading-[1.1];
+  }
+
+  .maison-heading-md {
+    @apply font-serif text-2xl sm:text-3xl font-normal tracking-tight leading-snug;
+  }
+
+  .btn-maison-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-maison-dark text-maison-bg px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 hover:bg-maison-accent disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-maison-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-maison-dark text-maison-dark px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 hover:bg-maison-dark hover:text-maison-bg disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-maison-light {
+    @apply inline-flex items-center justify-center gap-2 bg-maison-white text-maison-dark px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 hover:bg-maison-secondary;
+  }
+
+  .maison-input {
+    @apply w-full bg-transparent border border-maison-beige px-4 py-3 text-sm text-maison-dark placeholder:text-maison-taupe focus:border-maison-dark transition-colors;
+  }
+
+  .maison-label {
+    @apply block text-[11px] uppercase tracking-[0.18em] text-maison-taupe mb-2 font-medium;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f9f6ef;
+}
+::-webkit-scrollbar-thumb {
+  background: #ded2c1;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a89a88;
+}
